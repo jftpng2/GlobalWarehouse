@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    GlobalWarehouse — Captain of Industry 实验性 mod
+    目标框架必须是 net48（游戏使用 Unity/.NET Framework 4.8 运行时）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GlobalWarehouse</AssemblyName>
+    <RootNamespace>GlobalWarehouse</RootNamespace>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+
+    <!-- COI_ROOT 指向游戏安装目录；未设置时给一个常见默认值，请按你的机器修改 -->
+    <CoIRoot Condition="'$(CoIRoot)' == ''">$(COI_ROOT)</CoIRoot>
+    <CoIRoot Condition="'$(CoIRoot)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Captain of Industry</CoIRoot>
+    <ManagedDir>$(CoIRoot)\Captain of Industry_Data\Managed</ManagedDir>
+
+    <!-- 编译后自动部署到 %APPDATA%\Captain of Industry\Mods\GlobalWarehouse -->
+    <DeployToModsFolder>true</DeployToModsFolder>
+    <ModsDir>$(APPDATA)\Captain of Industry\Mods</ModsDir>
+  </PropertyGroup>
+
+  <!-- 引用游戏程序集（不复制到输出目录，运行时由游戏提供） -->
+  <ItemGroup>
+    <Reference Include="netstandard">
+      <HintPath>$(ManagedDir)\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mafi">
+      <HintPath>$(ManagedDir)\Mafi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mafi.Core">
+      <HintPath>$(ManagedDir)\Mafi.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mafi.Base">
+      <HintPath>$(ManagedDir)\Mafi.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mafi.Unity">
+      <HintPath>$(ManagedDir)\Mafi.Unity.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mafi.UnityCore">
+      <HintPath>$(ManagedDir)\Mafi.UnityCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(MSBuildProjectDirectory)\lib\0Harmony.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 编译后把 manifest/config/产物打包到 Mods 目录 -->
+  <Target Name="DeployMod" AfterTargets="Build" Condition="'$(DeployToModsFolder)' == 'true'">
+    <MakeDir Directories="$(ModsDir)\GlobalWarehouse" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsDir)\GlobalWarehouse" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\lib\0Harmony.dll" DestinationFolder="$(ModsDir)\GlobalWarehouse" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\manifest.json" DestinationFolder="$(ModsDir)\GlobalWarehouse" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\config.json" DestinationFolder="$(ModsDir)\GlobalWarehouse" SkipUnchangedFiles="true" Condition="Exists('$(MSBuildProjectDirectory)\config.json')" />
+    <Message Text="Deployed to $(ModsDir)\GlobalWarehouse" Importance="high" />
+  </Target>
+
+</Project>

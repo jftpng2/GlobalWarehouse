@@ -1,0 +1,21 @@
+# Build output
+bin/
+build/
+pack_tmp/
+
+# Local diagnostic tools and notes
+probes/
+HANDOFF.md
+GlobalWarehouse-Handoff-*.zip
+
+# Release packages (upload as GitHub Release assets instead)
+*.zip
+
+# Backup files
+*.bak-*
+
+# IDE / OS
+.vs/
+*.user
+Thumbs.db
+.DS_Store

@@ -1,0 +1,18 @@
+{
+  "id": "GlobalWarehouse",
+  "version": "1.0",
+  "display_name": "Global Warehouse (全局虚拟仓库)",
+  "description_short": "全局虚拟仓库：生产建筑产物自动入库、缺料自动补货，仓库/施工/码头/发电/全建筑供应链联动；按 F8 查看库存；支持原版优先级、混合材料与溢出存储。",
+  "description_long": "受《戴森球计划》PackageLogistic 启发的全局虚拟仓库模组。在后台维护按存档保存的全局物品池：\n\n• 机器、发电机、蒸汽涡轮机及额外建筑的产物自动进入虚拟仓库，缺料时自动补给；\n• 施工中的建筑可直接从虚拟仓库获得施工材料，无需等待卡车或传送带；\n• 仓库按原版最小/最大阈值平衡，支持混合材料、出口阈值让位、单物品上限满仓后的实体仓库溢出存储；\n• 码头（Shipyard）暂存物资、维修/升级、燃料和世界施工缓冲联动；废弃建筑（Ruins）拆除物资自动回收；\n• 覆盖核反应堆、数据中心、分拣厂、农场、养殖场、居民食物/服务模块、医院、火箭发射台、研究实验室、火车段、车辆段、货运站等建筑；\n• 遵循原版优先级顺序；燃油发电机和蒸汽涡轮机无需管道即可使用虚拟仓库；快速交易可使用虚拟库存支付；\n• 空气污染等虚拟产品不进入虚拟仓库；加油站只补油不收集；交易码头只收集不补货；\n• 按 <b>F8</b> 打开「全局虚拟仓库」库存窗口；虚拟库存计入产品统计并兼容 Tweaks++；可选 Keybind Framework 改键；\n• 库存随存档保存并区分存档名；单物品上限固定为 10000（可在配置调整），旧存档自动迁移。",
+  "authors": "WorkBuddy",
+  "primary_dlls": [
+    "0Harmony.dll",
+    "GlobalWarehouse.dll"
+  ],
+  "optional_mod_dependencies": [
+    "keybind-framework"
+  ],
+  "min_game_version": "0.8.8",
+  "max_verified_game_version": "0.8.9",
+  "non_locking_dll_load": true
+}

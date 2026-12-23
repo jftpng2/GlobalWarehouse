@@ -1,0 +1,51 @@
+{
+  "enabled": {
+    "default": true,
+    "description": "是否启用全局仓库逻辑。"
+  },
+  "interval_ticks": {
+    "default": 30,
+    "min": 1,
+    "max": 600,
+    "is_integer": true,
+    "description": "每隔多少个模拟 tick 执行一次扫描与搬运。数值越大越省性能，但响应越慢。"
+  },
+  "collect_outputs": {
+    "default": true,
+    "description": "是否自动收集生产机器的产物、燃油发电机的产物、蒸汽涡轮机（开启 supply_inputs 时）的输出、普通仓库中超过其最小存储阈值的部分余量、码头（Shipyard）的暂存物资、废弃建筑（Ruins）拆除时通过物流缓冲释放的物资，以及核反应堆/数据中心/分拣厂/农场/养殖场/居民模块/研究实验室/车站燃料等额外建筑的产物。空气污染等虚拟产品不进入虚拟仓库。"
+  },
+  "supply_inputs": {
+    "default": true,
+    "description": "是否自动从全局仓库给缺料的机器补充输入缓冲、给燃油发电机（电力、生蒸汽等）补充燃料缓冲、给蒸汽涡轮机补充 ConsumedProduct、给低于最小存储阈值的普通仓库补货、给码头补充燃料和世界实体施工缓冲，以及给核反应堆/数据中心/分拣厂/农场/养殖场/居民模块/医院/火箭发射台/研究实验室/火车段/车辆段/货运站等额外建筑补充输入。"
+  },
+  "supply_construction": {
+    "default": true,
+    "description": "是否自动从全局仓库给正在建造中的建筑提供施工材料，以及码头维修/升级的施工缓冲（跳过拆除和暂停的工地；码头暂停货物输入时也会跳过其升级缓冲）。"
+  },
+  "max_total_quantity": {
+    "default": 0,
+    "min": 0,
+    "is_integer": true,
+    "description": "全局仓库总库存上限（所有物品合计），0 表示不限制。达到上限时多余产物会留在机器输出缓冲中。"
+  },
+  "per_product_cap": {
+    "default": 10000,
+    "min": 0,
+    "is_integer": true,
+    "description": "单个物品的固定库存上限，默认 10000，不随仓储科技变化。0 表示禁用单物品上限。"
+  },
+  "per_product_tech_bonus": {
+    "default": 0,
+    "min": 0,
+    "is_integer": true,
+    "description": "已废弃（仅为兼容旧存档保留），不再生效；单物品上限固定为 per_product_cap。"
+  },
+  "verbose_log": {
+    "default": false,
+    "description": "是否输出详细的逐建筑日志（调试用，性能开销大）。"
+  },
+  "pool_state": {
+    "default": "",
+    "description": "内部状态：全局仓库库存，由 mod 在存档时自动写入，按存档名区分，请勿手动编辑。"
+  }
+}
